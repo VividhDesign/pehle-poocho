@@ -39,7 +39,7 @@
         <summary data-i18n="examples">Try an example</summary>
         <div id="examples" class="chips"></div>
       </details>
-      <p class="privacy" data-i18n="privacy">The check runs on your own phone.</p>
+      <p id="privacy" class="privacy" data-i18n="privacy">The check runs on your own phone.</p>
     </section>
 
     <section id="result" class="result" hidden aria-live="polite" tabindex="-1">
@@ -55,6 +55,11 @@
       <div id="evidenceBlock" class="card">
         <h2 data-i18n="evidence">The words that gave it away</h2>
         <blockquote id="highlighted" class="quoted"></blockquote>
+      </div>
+
+      <div id="cuesBlock" class="card" hidden>
+        <h2 data-i18n="cuesTitle">What the AI saw in the picture</h2>
+        <ul id="cues" class="signals"></ul>
       </div>
 
       <div id="patterns"></div>
