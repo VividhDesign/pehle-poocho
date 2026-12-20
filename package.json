@@ -4,9 +4,12 @@
   "description": "Ask first: a scam checker for Indian families that shows its evidence and never says 'safe'.",
   "type": "module",
   "license": "MIT",
-  "engines": { "node": ">=22" },
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
     "start": "node server/server.js",
+    "start:voice": "node voice/server.js",
     "test": "node --test \"test/*.test.js\"",
     "eval": "node eval/run.js"
   }

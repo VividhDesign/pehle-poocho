@@ -54,7 +54,42 @@ The second held-out set is deliberately hard: SMS-speak, scams that quote safety
 | Screenshot OCR (Hindi + English) | Done; first use downloads about 6 MB, and it is slow on old phones |
 | AI explanation with injection guard | Done; free-tier API, so it may be busy |
 | Real-message evaluation | Not done. Needs consented, anonymised messages |
+| Phone line (Twilio ConversationRelay), Hindi + English | Built and tested locally, 12 tests; needs a Twilio number to go live |
 | Voice notes, other Indian languages | Not started |
+
+## Phone line
+
+Not everyone can copy a message into a web page. The phone line lets someone call, read the message out (or describe the call they got) in Hindi or English, and hear back:
+
+1. whether it looks like a known scam, and which trick it is;
+2. the words that gave it away;
+3. what to do now: don't pay or share any code, don't call back, and if money is gone call 1930 and report at cybercrime.gov.in.
+
+How a call works:
+
+```
+caller ──phone──▶ Twilio ──POST /voice──▶ voice/server.js ── TwiML <Connect><ConversationRelay>
+                     │                                             │
+                     └──── speech-to-text / text-to-speech ◀──WebSocket /relay──▶ session.js
+                                                                    │
+                                     engine/analyze.js (rules) ─────┤  spoken answer, at once
+                                     LLM (optional, guarded)  ──────┘  one plain sentence, after
+```
+
+- Twilio [ConversationRelay](https://www.twilio.com/docs/voice/conversationrelay) does the speech recognition (Deepgram) and the voice (ElevenLabs), for `hi-IN` and `en-IN`. Callers from +91 numbers start in Hindi, others in English. Press 1 for Hindi, 2 for English, at any time.
+- The same rules engine as the web app decides the verdict and finds the give-away words. The transcript is cleaned up first ("sbi dot kyc dash update dot com" becomes `sbi.kyc-update.com`, "O T P" becomes `OTP`), so links and codes are still caught.
+- If `LLM_API_KEY` is set, one short explanation in the caller's language follows the rules answer. It gets the same injection guard as the web app, any phone number or link in it is removed, and it can only make the verdict stricter, never safer. If the caller talks over it, it is dropped.
+- Callers can say "repeat", "what should I do", "I already paid" / "maine paise bhej diye", "new message", "Hindi" or "bye", or press 9 (steps), 0 (repeat), * (new message), # (end).
+- Nothing is stored: no transcripts and no phone numbers are logged.
+
+Run it without a phone (Node 22+):
+
+```bash
+npm run start:voice              # http://localhost:8788
+node voice/try.js hi             # in another terminal: type what a caller would say
+```
+
+To put it on a real number: deploy it (it is a plain Node web service), set `PUBLIC_URL` to its https address and `TWILIO_AUTH_TOKEN` (requests without a valid Twilio signature are then refused), and set your Twilio number's "A call comes in" webhook to `https://<your host>/voice`. ConversationRelay needs a paid (upgraded) Twilio account and the AI/ML features addendum accepted under Voice > Settings. Optional: `TWILIO_ACCOUNT_SID`, `TWILIO_NUMBER` and `CALL_PASSCODE` turn on `/call`, a page that asks the line to ring you.
 
 ## Limits
 
@@ -69,6 +104,7 @@ Node 22 or newer, nothing to install.
 
 ```bash
 npm start            # http://localhost:8787 (rules only)
+npm run start:voice  # the phone line, http://localhost:8788
 npm test             # unit tests + all eval sets
 node eval/run.js eval/holdout2.json --verbose
 ```
@@ -79,6 +115,7 @@ For the AI explanation, set `LLM_API_KEY` (a Groq key, or `LLM_BASE_URL` and `LL
 engine/   rules engine (patterns.js, analyze.js, sources.js), no dependencies
 web/      the page: plain HTML, CSS and ES modules
 server/   static files + POST /api/explain, no dependencies
+voice/    the phone line: Twilio webhook + ConversationRelay WebSocket, no dependencies
 eval/     labeled synthetic messages and the scorer
 test/     node:test unit tests
 ```
