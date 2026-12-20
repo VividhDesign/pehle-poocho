@@ -37,3 +37,18 @@ test('HTTP: health, static files, no path traversal, explain without a key', asy
   assert.ok([200, 503].includes(res.status));
   assert.equal((await fetch(base + '/api/explain', { method: 'POST', body: 'x'.repeat(40000) })).status, 413);
 });
+
+test('Groq stays the default and never receives images unless a vision model is set', async () => {
+  if (process.env.LLM_PROVIDER || process.env.LLM_VISION_MODEL) return; // started with other settings
+  await new Promise((r) => server.listen(0, r));
+  const base = 'http://localhost:' + server.address().port;
+  try {
+    const h = await (await fetch(base + '/healthz')).json();
+    assert.equal(h.provider, 'groq');
+    assert.equal(h.vision, false);
+    const res = await fetch(base + '/api/read-image', { method: 'POST', body: JSON.stringify({ image: 'data:image/png;base64,AAAA' }) });
+    assert.equal(res.status, 503);
+  } finally {
+    server.close();
+  }
+});
