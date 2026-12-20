@@ -1,0 +1,13 @@
+{
+  "name": "pehle-poocho",
+  "version": "0.1.0",
+  "description": "Ask first: a scam checker for Indian families that shows its evidence and never says 'safe'.",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "start": "node server/server.js",
+    "test": "node --test \"test/*.test.js\"",
+    "eval": "node eval/run.js"
+  }
+}

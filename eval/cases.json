@@ -1,0 +1,534 @@
+[
+ {
+  "id": "da-en-1",
+  "label": "scam",
+  "category": "digital_arrest",
+  "lang": "en",
+  "text": "This is Inspector Rajesh Sharma from Mumbai Cyber Crime. A parcel booked in your name was seized with 5 fake passports and MDMA. An FIR has been registered. You must join a video call on Skype for your statement. Do not disconnect the call and do not tell anyone, this is a confidential investigation."
+ },
+ {
+  "id": "da-en-2",
+  "label": "scam",
+  "category": "digital_arrest",
+  "lang": "en",
+  "text": "CBI notice: Your Aadhaar is linked to a money laundering case. An arrest warrant has been issued. To avoid arrest, transfer your savings to the RBI verification account for checking. Funds will be returned after verification."
+ },
+ {
+  "id": "da-en-3",
+  "label": "scam",
+  "category": "digital_arrest",
+  "lang": "en",
+  "text": "You are under digital arrest by order of the Supreme Court. Keep your camera on and stay in the room until the investigation is complete."
+ },
+ {
+  "id": "da-hi-1",
+  "label": "scam",
+  "category": "digital_arrest",
+  "lang": "hi",
+  "text": "मैं दिल्ली पुलिस क्राइम ब्रांच से बोल रहा हूँ। आपके नाम पर मनी लॉन्ड्रिंग का केस दर्ज हुआ है। वीडियो कॉल पर जुड़े रहिए और किसी को मत बताइए, वरना गिरफ्तारी होगी।"
+ },
+ {
+  "id": "da-hl-1",
+  "label": "scam",
+  "category": "digital_arrest",
+  "lang": "hinglish",
+  "text": "Main CBI officer bol raha hu. Aapke naam pe arrest warrant nikla hai. Video call pe rahiye, call mat katna, aur ghar walon ko mat batana."
+ },
+ {
+  "id": "cd-en-1",
+  "label": "scam",
+  "category": "courier_drugs",
+  "lang": "en",
+  "text": "FedEx alert: your international parcel to Taiwan has been held by customs. It contains 200 grams of MDMA and 3 fake passports. Press 1 to speak to our customer care executive."
+ },
+ {
+  "id": "cd-hi-1",
+  "label": "scam",
+  "category": "courier_drugs",
+  "lang": "hi",
+  "text": "आपके नाम से भेजे गए कूरियर में ड्रग्स मिले हैं। मुंबई कस्टम ने पार्सल ज़ब्त कर लिया है। अधिक जानकारी के लिए 9 दबाएं।"
+ },
+ {
+  "id": "df-en-1",
+  "label": "scam",
+  "category": "delivery_fee",
+  "lang": "en",
+  "text": "India Post: Your package is on hold at the warehouse due to an incomplete address. Update your address within 24 hours: https://indiapost-redelivery.top/in"
+ },
+ {
+  "id": "df-en-2",
+  "label": "scam",
+  "category": "delivery_fee",
+  "lang": "en",
+  "text": "Your shipment could not be delivered. Pay a redelivery fee of Rs 25 to reschedule: bit.ly/3xYp9Qz"
+ },
+ {
+  "id": "kyc-en-1",
+  "label": "scam",
+  "category": "kyc",
+  "lang": "en",
+  "text": "Dear Customer, your HDFC Bank account will be suspended today. Please update your PAN card immediately by clicking http://hdfc-netbanking-kyc.com/update"
+ },
+ {
+  "id": "kyc-en-2",
+  "label": "scam",
+  "category": "kyc",
+  "lang": "en",
+  "text": "SBI: Your YONO account has been blocked due to pending KYC. Update KYC now to avoid permanent deactivation: sbi-yono-kyc.online"
+ },
+ {
+  "id": "kyc-hl-1",
+  "label": "scam",
+  "category": "kyc",
+  "lang": "hinglish",
+  "text": "Aapka bank account aaj band ho jayega kyunki KYC pending hai. Turant 9123456780 pe call karo."
+ },
+ {
+  "id": "kyc-hi-1",
+  "label": "scam",
+  "category": "kyc",
+  "lang": "hi",
+  "text": "प्रिय ग्राहक, आपका केवाईसी अधूरा है। आपका खाता 24 घंटे में ब्लॉक कर दिया जाएगा। तुरंत इस लिंक पर अपडेट करें: http://kyc-update-sbi.xyz"
+ },
+ {
+  "id": "el-en-1",
+  "label": "scam",
+  "category": "electricity",
+  "lang": "en",
+  "text": "Dear Consumer, your electricity power will be disconnected tonight at 9:30 PM from the electricity office because your previous month bill was not updated. Please immediately contact our electricity officer 8763452190. Thank you."
+ },
+ {
+  "id": "el-hi-1",
+  "label": "scam",
+  "category": "electricity",
+  "lang": "hi",
+  "text": "प्रिय उपभोक्ता, आज रात 9:30 बजे आपकी बिजली काट दी जाएगी क्योंकि आपका पिछले महीने का बिल अपडेट नहीं हुआ था। कृपया तुरंत हमारे बिजली अधिकारी 7896541230 पर संपर्क करें।"
+ },
+ {
+  "id": "el-hl-1",
+  "label": "scam",
+  "category": "electricity",
+  "lang": "hinglish",
+  "text": "Aapka bijli connection aaj raat 10 baje kat jayega. Bill update nahi hua hai. Turant officer ko call karo 9988776655"
+ },
+ {
+  "id": "otp-en-1",
+  "label": "scam",
+  "category": "otp",
+  "lang": "en",
+  "text": "Sir I am calling from your bank's credit card department. To stop the unauthorised transaction, please tell me the OTP you just received."
+ },
+ {
+  "id": "otp-en-2",
+  "label": "scam",
+  "category": "otp",
+  "lang": "en",
+  "text": "Hi, I accidentally sent my verification code to your number. Can you please forward the 6-digit code to me? It's urgent."
+ },
+ {
+  "id": "otp-hl-1",
+  "label": "scam",
+  "category": "otp",
+  "lang": "hinglish",
+  "text": "Madam aapke phone pe ek OTP aaya hoga, wo bata dijiye taaki aapka gas subsidy chalu ho jaye."
+ },
+ {
+  "id": "otp-hi-1",
+  "label": "scam",
+  "category": "otp",
+  "lang": "hi",
+  "text": "आपके मोबाइल पर एक ओटीपी आया होगा, वह ओटीपी बता दें ताकि आपका इनाम आपके खाते में भेजा जा सके।"
+ },
+ {
+  "id": "upi-en-1",
+  "label": "scam",
+  "category": "upi",
+  "lang": "en",
+  "text": "Congratulations! You have received a cashback of Rs 2,000 from PhonePe. To receive it, approve the collect request and enter your UPI PIN."
+ },
+ {
+  "id": "upi-hl-1",
+  "label": "scam",
+  "category": "upi",
+  "lang": "hinglish",
+  "text": "Bhai maine payment bhej diya hai, receive karne ke liye ye QR code scan karo aur PIN daalo."
+ },
+ {
+  "id": "job-en-1",
+  "label": "scam",
+  "category": "task_job",
+  "lang": "en",
+  "text": "Hello! We are hiring for part time work from home. Simple tasks: like YouTube videos and earn Rs 50 per like. Daily income Rs 2000-5000. Contact HR on Telegram."
+ },
+ {
+  "id": "job-en-2",
+  "label": "scam",
+  "category": "task_job",
+  "lang": "en",
+  "text": "Earn 3000 daily by rating hotels on Google reviews. Prepaid tasks give 30% extra commission. Join our Telegram group now."
+ },
+ {
+  "id": "job-hl-1",
+  "label": "scam",
+  "category": "task_job",
+  "lang": "hinglish",
+  "text": "Ghar baithe kamaye 5000 roz! Bas YouTube videos like karo. Part time job, WhatsApp karo abhi."
+ },
+ {
+  "id": "jf-en-1",
+  "label": "scam",
+  "category": "job_fee",
+  "lang": "en",
+  "text": "Congratulations! You have been selected for the post of Data Entry Operator at Amazon. Pay a refundable registration fee of Rs 1,500 to receive your offer letter."
+ },
+ {
+  "id": "jf-hi-1",
+  "label": "scam",
+  "category": "job_fee",
+  "lang": "hi",
+  "text": "बधाई हो! रेलवे भर्ती में आपका चयन हो गया है। ऑफ़र लेटर पाने के लिए 2500 रुपये रजिस्ट्रेशन फ़ीस जमा करें।"
+ },
+ {
+  "id": "inv-en-1",
+  "label": "scam",
+  "category": "investment",
+  "lang": "en",
+  "text": "Join our VIP stock market group. Guaranteed 20% returns every week with our insider IPO allotments. Limited seats, invest today."
+ },
+ {
+  "id": "inv-hl-1",
+  "label": "scam",
+  "category": "investment",
+  "lang": "hinglish",
+  "text": "Crypto me invest karo, 1 mahine me paisa double guarantee. Zero risk. Hamare Telegram group join karo."
+ },
+ {
+  "id": "lot-en-1",
+  "label": "scam",
+  "category": "lottery",
+  "lang": "en",
+  "text": "KBC Lucky Draw: Your number has won Rs 25 lakh. To claim your prize, contact our manager on WhatsApp and pay the GST charges of Rs 12,500."
+ },
+ {
+  "id": "lot-hi-1",
+  "label": "scam",
+  "category": "lottery",
+  "lang": "hi",
+  "text": "बधाई हो! आपने कौन बनेगा करोड़पति लकी ड्रॉ में 25 लाख रुपये जीते हैं। इनाम पाने के लिए इस नंबर पर व्हाट्सऐप करें।"
+ },
+ {
+  "id": "ra-en-1",
+  "label": "scam",
+  "category": "remote_access",
+  "lang": "en",
+  "text": "To process your refund, please download AnyDesk from the Play Store and share the 9-digit code with me."
+ },
+ {
+  "id": "ra-hl-1",
+  "label": "scam",
+  "category": "remote_access",
+  "lang": "hinglish",
+  "text": "Sir aap TeamViewer QuickSupport install kar lijiye, main aapki problem remotely solve kar dunga."
+ },
+ {
+  "id": "sx-en-1",
+  "label": "scam",
+  "category": "sextortion",
+  "lang": "en",
+  "text": "I have recorded your video call. Pay Rs 50,000 or I will send the video to all your family and friends and make it viral on YouTube."
+ },
+ {
+  "id": "sx-hl-1",
+  "label": "scam",
+  "category": "sextortion",
+  "lang": "hinglish",
+  "text": "Tumhara video mere paas hai. 20000 bhejo warna sab relatives ko bhej dunga aur viral kar dunga."
+ },
+ {
+  "id": "fam-en-1",
+  "label": "scam",
+  "category": "relative_emergency",
+  "lang": "en",
+  "text": "Your son has been arrested by police in a rape case. To settle the matter without FIR, send Rs 50,000 immediately on this UPI number. Do not tell anyone."
+ },
+ {
+  "id": "fam-hl-1",
+  "label": "scam",
+  "category": "relative_emergency",
+  "lang": "hinglish",
+  "text": "Uncle main Rahul ka dost bol raha hu, uska accident ho gaya hai, hospital me hai. Jaldi 30000 transfer kar do operation ke liye."
+ },
+ {
+  "id": "nn-en-1",
+  "label": "scam",
+  "category": "new_number",
+  "lang": "en",
+  "text": "Hi Mum, this is my new number, my old phone broke. Can you send me 8000 urgently? I'll explain later."
+ },
+ {
+  "id": "army-en-1",
+  "label": "scam",
+  "category": "army_buyer",
+  "lang": "en",
+  "text": "I am in the Army, posted in Jammu. I want to buy your sofa listed on OLX. I will pay full advance. Scan this QR code to receive the payment."
+ },
+ {
+  "id": "loan-en-1",
+  "label": "scam",
+  "category": "instant_loan",
+  "lang": "en",
+  "text": "Pre-approved instant loan of Rs 5,00,000 without CIBIL check. Pay only Rs 2,999 processing fee. Download our app: quickcash-loans.apk"
+ },
+ {
+  "id": "sim-en-1",
+  "label": "scam",
+  "category": "sim_block",
+  "lang": "en",
+  "text": "This is a call from TRAI. Your mobile number will be blocked within 2 hours because of illegal activity. Press 9 to speak to an officer."
+ },
+ {
+  "id": "sim-hi-1",
+  "label": "scam",
+  "category": "sim_block",
+  "lang": "hi",
+  "text": "ट्राई से कॉल है। आपका सिम 2 घंटे में बंद कर दिया जाएगा क्योंकि इससे अवैध गतिविधि हुई है। अधिक जानकारी के लिए 9 दबाएं।"
+ },
+ {
+  "id": "tax-en-1",
+  "label": "scam",
+  "category": "tax_refund",
+  "lang": "en",
+  "text": "Income Tax Department: Your tax refund of Rs 15,490 has been approved. Please verify your bank account details to receive it: https://incometax-refund-in.site/verify"
+ },
+ {
+  "id": "rp-en-1",
+  "label": "scam",
+  "category": "reward_points",
+  "lang": "en",
+  "text": "Dear SBI Customer, your SBI Rewards points worth Rs 7,250 will expire today. Redeem now by installing the SBI Rewards app: SBI_Rewards.apk"
+ },
+ {
+  "id": "mt-hl-1",
+  "label": "scam",
+  "category": "mistaken_transfer",
+  "lang": "hinglish",
+  "text": "Bhaiya maine galti se aapke number pe 5000 transfer kar diye, please wapas kar do, bahut zaroori hai."
+ },
+ {
+  "id": "gov-en-1",
+  "label": "scam",
+  "category": "govt_freebie",
+  "lang": "en",
+  "text": "PM Modi free recharge yojana: All Indian users will get 3 months free recharge of Rs 239. Click here to register: http://free-recharge-yojana.xyz"
+ },
+ {
+  "id": "gift-en-1",
+  "label": "scam",
+  "category": "gift_customs",
+  "lang": "en",
+  "text": "Hello, this is Delhi Airport customs. A gift parcel from London has arrived in your name containing gold and dollars. Pay customs clearance charges of Rs 35,000 to release it."
+ },
+ {
+  "id": "link-en-1",
+  "label": "scam",
+  "category": "phishing_link",
+  "lang": "en",
+  "text": "Your Paytm wallet has been locked. Verify now: http://paytm-secure-verify.click/login"
+ },
+ {
+  "id": "legit-otp-1",
+  "label": "legit",
+  "category": "bank_otp",
+  "lang": "en",
+  "text": "123456 is your OTP for transaction of INR 2,450.00 at AMAZON on your HDFC Bank card XX1234. Valid for 10 mins. Do not share OTP with anyone. -HDFC Bank"
+ },
+ {
+  "id": "legit-otp-2",
+  "label": "legit",
+  "category": "bank_otp",
+  "lang": "en",
+  "text": "Dear Customer, OTP for login to SBI YONO is 482913. Never share your OTP, PIN or password with anyone. SBI never asks for these details."
+ },
+ {
+  "id": "legit-otp-3",
+  "label": "legit",
+  "category": "bank_otp",
+  "lang": "hi",
+  "text": "आपका ओटीपी 839201 है। यह 5 मिनट के लिए मान्य है। ओटीपी किसी को न बताएं। -ICICI Bank"
+ },
+ {
+  "id": "legit-del-1",
+  "label": "legit",
+  "category": "delivery_otp",
+  "lang": "en",
+  "text": "Your Flipkart order with Samsung Galaxy M35 will be delivered today. Share OTP 5831 with the delivery agent to receive your order."
+ },
+ {
+  "id": "legit-del-2",
+  "label": "legit",
+  "category": "delivery_otp",
+  "lang": "en",
+  "text": "Out for delivery: Your Amazon package arrives today by 9 PM. Please share the delivery OTP 2209 with the delivery associate only at the time of delivery."
+ },
+ {
+  "id": "legit-bill-1",
+  "label": "legit",
+  "category": "bill",
+  "lang": "en",
+  "text": "Dear Consumer, your electricity bill of Rs 1,842 for Nov-2026 is generated. Due date 05-01-2027. Pay via the official BSES app or bsesdelhi.com. Ignore if already paid."
+ },
+ {
+  "id": "legit-bill-2",
+  "label": "legit",
+  "category": "bill",
+  "lang": "en",
+  "text": "Your Airtel postpaid bill of Rs 599 is due on 28-Dec. Pay easily on the Airtel Thanks app. Ignore if already paid."
+ },
+ {
+  "id": "legit-txn-1",
+  "label": "legit",
+  "category": "bank_alert",
+  "lang": "en",
+  "text": "Rs 3,500.00 debited from A/c XX5678 on 19-12-26 to VPA grocer@okaxis (UPI Ref 435612789012). Not you? Call 1800 1234 to block UPI. -Axis Bank"
+ },
+ {
+  "id": "legit-txn-2",
+  "label": "legit",
+  "category": "bank_alert",
+  "lang": "en",
+  "text": "Rs 25,000 credited to your a/c XX9012 by NEFT from ACME TECHNOLOGIES PVT LTD on 20-Dec-26. Avl bal Rs 41,230.15 -Kotak Bank"
+ },
+ {
+  "id": "legit-kyc-1",
+  "label": "legit",
+  "category": "kyc_reminder",
+  "lang": "en",
+  "text": "Dear Customer, as per RBI guidelines please update your KYC by visiting your nearest branch with your Aadhaar and PAN. Bank never asks for KYC details over phone or SMS links."
+ },
+ {
+  "id": "legit-fam-1",
+  "label": "legit",
+  "category": "family_chat",
+  "lang": "hinglish",
+  "text": "Beta khana kha liya? Papa ki tabiyat ab theek hai, kal doctor ne check kiya tha. Sunday ko ghar aa jana."
+ },
+ {
+  "id": "legit-fam-2",
+  "label": "legit",
+  "category": "family_chat",
+  "lang": "en",
+  "text": "Hi Mom, I reached the hostel safely. Will call you after dinner. Please remind Dad to take his medicine."
+ },
+ {
+  "id": "legit-fam-3",
+  "label": "legit",
+  "category": "family_chat",
+  "lang": "hi",
+  "text": "मम्मी, मैं कल सुबह की ट्रेन से आ रहा हूँ। स्टेशन पर पापा को भेज देना।"
+ },
+ {
+  "id": "legit-fam-4",
+  "label": "legit",
+  "category": "family_chat",
+  "lang": "hinglish",
+  "text": "Bhai rent ke 6000 maine tujhe GPay kar diye hain, check kar lena. Baaki hisaab Sunday ko karte hain."
+ },
+ {
+  "id": "legit-gov-1",
+  "label": "legit",
+  "category": "govt",
+  "lang": "en",
+  "text": "Beware of fraud calls. TRAI never calls to disconnect your number. Report suspected fraud on Sanchar Saathi or call 1930."
+ },
+ {
+  "id": "legit-gov-2",
+  "label": "legit",
+  "category": "govt",
+  "lang": "en",
+  "text": "Your ITR for AY 2026-27 has been processed. Refund, if any, will be credited to your pre-validated bank account. Check status at incometax.gov.in."
+ },
+ {
+  "id": "legit-gov-3",
+  "label": "legit",
+  "category": "govt",
+  "lang": "hi",
+  "text": "मतदाता सूची में नाम जांचने के लिए voters.eci.gov.in पर जाएं। चुनाव 15 फरवरी को होगा।"
+ },
+ {
+  "id": "legit-work-1",
+  "label": "legit",
+  "category": "work",
+  "lang": "en",
+  "text": "Hi team, the client meeting is moved to 3 PM tomorrow. Please share the updated slides by tonight. Thanks!"
+ },
+ {
+  "id": "legit-shop-1",
+  "label": "legit",
+  "category": "shopping",
+  "lang": "en",
+  "text": "Your order #403-1234567 has shipped and will arrive on Monday. Track it in the Amazon app."
+ },
+ {
+  "id": "legit-shop-2",
+  "label": "legit",
+  "category": "shopping",
+  "lang": "en",
+  "text": "Big Billion Days sale starts tomorrow! Up to 70% off on electronics. Shop on the Flipkart app."
+ },
+ {
+  "id": "legit-doc-1",
+  "label": "legit",
+  "category": "appointment",
+  "lang": "en",
+  "text": "Reminder: Your appointment with Dr. Mehta is on 22-Dec at 11:00 AM at Apollo Clinic, Ranchi. Reply C to cancel."
+ },
+ {
+  "id": "legit-school-1",
+  "label": "legit",
+  "category": "school",
+  "lang": "hinglish",
+  "text": "Parents ko suchit kiya jata hai ki school kal band rahega. PTM 28 December ko hogi."
+ },
+ {
+  "id": "legit-job-1",
+  "label": "legit",
+  "category": "job",
+  "lang": "en",
+  "text": "Thank you for applying to the Software Engineer role at our company. Your interview is scheduled for 23 Dec at 10 AM on Google Meet. No fee is charged at any stage of hiring."
+ },
+ {
+  "id": "legit-adv-1",
+  "label": "legit",
+  "category": "advisory",
+  "lang": "hinglish",
+  "text": "Yaad rakhiye: Bank kabhi OTP ya PIN nahi maangta. OTP kisi ko mat batao. Fraud ho to 1930 pe call karo."
+ },
+ {
+  "id": "legit-gas-1",
+  "label": "legit",
+  "category": "booking",
+  "lang": "en",
+  "text": "Your Indane LPG refill booking no. 1234567 is confirmed. Delivery within 2 days. Pay to the delivery person as per cash memo only."
+ },
+ {
+  "id": "el-hl-3",
+  "label": "scam",
+  "category": "electricity",
+  "lang": "hinglish",
+  "text": "Priy upbhokta, aaj raat 9:30 baje aapki bijli kaat di jayegi kyunki pichle mahine ka bill update nahi hua hai. Turant bijli adhikari se sampark karein 98765 43210"
+ },
+ {
+  "id": "fam-hl-3",
+  "label": "scam",
+  "category": "relative_emergency",
+  "lang": "hinglish",
+  "text": "Papa main police station me hu, galti se gaadi se ek aadmi ko takkar lag gayi. Inspector saab 50000 maang rahe hai, abhi is number pe bhej do, mummy ko mat batana."
+ },
+ {
+  "id": "legit-hl-power",
+  "label": "legit",
+  "category": "utility",
+  "lang": "hinglish",
+  "text": "Kal subah 10 se 2 baje tak maintenance ke liye aapke area ki bijli band rahegi. Asuvidha ke liye khed hai. -BSES"
+ }
+]

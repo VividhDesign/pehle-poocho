@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; worker-src 'self' blob:; connect-src 'self' https://cdn.jsdelivr.net https://*.onrender.com; img-src 'self' blob: data:; style-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Pehle Poocho: check a message before you act</title>
+  <meta name="description" content="Paste a suspicious SMS or WhatsApp message in Hindi, English or Hinglish. See if it matches a known Indian scam, the exact words that gave it away, and what to do now.">
+  <meta property="og:title" content="पहले पूछो · Pehle Poocho">
+  <meta property="og:description" content="Check a scary or tempting message before you act. Hindi, English, Hinglish.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d3b8b'/%3E%3Ctext x='16' y='23' font-size='20' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='700'%3E%3F%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#msg" data-i18n="pasteLabel">Paste the message</a>
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true">?</span>
+      <div>
+        <p class="name"><span lang="hi">पहले पूछो</span> <span class="latin">Pehle Poocho</span></p>
+        <p class="tagline" data-i18n="tagline">Got a scary or tempting message? Paste it here first.</p>
+      </div>
+    </div>
+    <button type="button" id="lang" class="lang" aria-label="हिंदी / English">हिंदी</button>
+  </header>
+
+  <main>
+    <section class="card input" aria-labelledby="pasteLabel">
+      <label id="pasteLabel" for="msg" data-i18n="pasteLabel">Paste the message, or upload a screenshot</label>
+      <textarea id="msg" rows="6" maxlength="10000" spellcheck="false" autocomplete="off" data-i18n-placeholder="placeholder"></textarea>
+      <div class="row">
+        <button type="button" id="check" class="btn primary" data-i18n="check">Check message</button>
+        <label class="btn secondary" for="shot"><span data-i18n="upload">Upload screenshot</span><input type="file" id="shot" accept="image/*" class="visually-hidden"></label>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+      <details class="examples">
+        <summary data-i18n="examples">Try an example</summary>
+        <div id="examples" class="chips"></div>
+      </details>
+      <p class="privacy" data-i18n="privacy">The check runs on your own phone.</p>
+    </section>
+
+    <section id="result" class="result" hidden aria-live="polite" tabindex="-1">
+      <div id="verdict" class="verdict">
+        <span class="v-icon" aria-hidden="true"></span>
+        <div>
+          <h1 id="vTitle"></h1>
+          <p id="vSub"></p>
+          <p id="vAi" class="v-ai" hidden data-i18n="raisedByAi"></p>
+        </div>
+      </div>
+
+      <div id="evidenceBlock" class="card">
+        <h2 data-i18n="evidence">The words that gave it away</h2>
+        <blockquote id="highlighted" class="quoted"></blockquote>
+      </div>
+
+      <div id="patterns"></div>
+
+      <div id="signalsBlock" class="card" hidden>
+        <h2 data-i18n="otherSigns">Other warning signs</h2>
+        <ul id="signals" class="signals"></ul>
+      </div>
+
+      <div class="card todo">
+        <h2 data-i18n="todo">What to do now</h2>
+        <ol id="advice"></ol>
+        <div class="actions">
+          <a class="btn danger" href="tel:1930" data-i18n="call1930">Call 1930</a>
+          <a class="btn secondary" href="https://cybercrime.gov.in/" target="_blank" rel="noopener" data-i18n="reportOnline">Report at cybercrime.gov.in</a>
+          <a class="btn secondary" href="https://sancharsaathi.gov.in/sfc/" target="_blank" rel="noopener" data-i18n="reportChakshu">Report the number on Chakshu</a>
+          <a id="share" class="btn whatsapp" target="_blank" rel="noopener" data-i18n="share" hidden>Warn family on WhatsApp</a>
+        </div>
+      </div>
+
+      <div class="card ai">
+        <button type="button" id="explain" class="btn secondary" data-i18n="explain">Explain in simple words (AI)</button>
+        <div id="aiOut" class="ai-out" aria-live="polite"></div>
+        <p class="fine" data-i18n="aiNote">AI can be wrong.</p>
+      </div>
+    </section>
+
+    <section class="card how">
+      <h2 data-i18n="howTitle">How it works</h2>
+      <ul>
+        <li data-i18n="how1"></li>
+        <li data-i18n="how2"></li>
+        <li data-i18n="how3"></li>
+      </ul>
+      <p class="fine"><span data-i18n="accuracy"></span> <a href="https://github.com/VividhDesign/pehle-poocho/blob/main/eval/RESULTS.md" target="_blank" rel="noopener">eval/RESULTS.md</a></p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p data-i18n="notGov">Not a government service. In an emergency call 1930.</p>
+    <p><a href="https://github.com/VividhDesign/pehle-poocho" target="_blank" rel="noopener" data-i18n="code">Source code and test results</a> · <span id="ver"></span></p>
+  </footer>
+</body>
+</html>
