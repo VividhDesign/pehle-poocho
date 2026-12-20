@@ -178,13 +178,15 @@ async function explain() {
   const forResult = last;
   $('explain').disabled = true;
   $('aiOut').replaceChildren(el('p', { class: 'muted', text: t(lang, 'explaining') }));
+  // The free server sleeps when idle; waking it can take most of a minute.
+  const slow = setTimeout(() => last === forResult && $('aiOut').replaceChildren(el('p', { class: 'muted', text: t(lang, 'aiWaking') })), 6000);
   let answer;
   try {
     const res = await fetch(API_BASE + '/api/explain', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify({ text: forResult.text.slice(0, AI_MAX), lang }),
-      signal: AbortSignal.timeout(25000),
+      signal: AbortSignal.timeout(75000),
     });
     const body = await res.json().catch(() => ({}));
     if (res.status === 429) answer = { error: 'aiBusy' };
@@ -193,6 +195,7 @@ async function explain() {
   } catch {
     answer = { error: 'aiOff' };
   } finally {
+    clearTimeout(slow);
     $('explain').disabled = false;
   }
   if (last !== forResult) return; // the user checked another message meanwhile
