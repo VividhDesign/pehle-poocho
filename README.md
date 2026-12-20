@@ -104,6 +104,15 @@ LLM_API_KEY=... npm start
 
 `LLM_BASE_URL`, `LLM_MODEL` and `LLM_VISION_MODEL` point it at any other OpenAI-compatible API. `ALLOWED_ORIGINS`, `RATE_PER_MINUTE` and `DAILY_CAP` control who may call it and how often.
 
+### Deploy (the Nebius version)
+
+Two free Render services from the `nebius` branch:
+
+- **API and page**, `pehle-poocho-nebius` (web service): start `node server/server.js`, health check `/healthz`, env `LLM_PROVIDER=nebius`, `NEBIUS_API_KEY`, `ALLOWED_ORIGINS=https://pehle-poocho-nemotron.onrender.com`.
+- **Front page**, `pehle-poocho-nemotron` (static site, always on): publish `_site`, built with
+  `mkdir -p _site && cp -r web/. _site/ && cp -r engine _site/engine && printf "export const API_BASE = 'https://pehle-poocho-nebius.onrender.com';\nexport const AI_READER = true;\n" > _site/config.js`.
+  The page wakes the free API in the background as soon as it opens.
+
 ```
 engine/   rules engine (patterns.js, analyze.js, sources.js), no dependencies
 web/      the page: plain HTML, CSS and ES modules
