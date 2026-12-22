@@ -4,7 +4,8 @@
 //
 // Env: PORT, PUBLIC_URL (https://your-host), TWILIO_AUTH_TOKEN (turns on signature checks),
 // TWILIO_ACCOUNT_SID + TWILIO_NUMBER + CALL_PASSCODE (turn on /call), LINE_NUMBER (shown on /),
-// LLM_API_KEY / LLM_BASE_URL / LLM_MODEL (spoken AI explanation; rules-only without a key).
+// LLM_API_KEY / LLM_BASE_URL / LLM_MODEL (spoken AI explanation; rules-only without a key),
+// KEEP_AWAKE_FROM + KEEP_AWAKE_UNTIL (stay awake on Render's free plan between two dates, see keepawake.js).
 import http from 'node:http';
 import { timingSafeEqual } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
@@ -12,6 +13,7 @@ import { accept, refuse } from './ws.js';
 import { createSession } from './session.js';
 import { twiml, validSignature, placeCall } from './twilio.js';
 import { makeExplainer } from './llm.js';
+import { startKeepAwake } from './keepawake.js';
 import { ENGINE_VERSION } from '../engine/analyze.js';
 
 const MAX_BODY = 16 * 1024;
@@ -197,9 +199,15 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
     explain,
   });
   const port = Number(env.PORT) || 8788;
-  server.listen(port, () =>
+  const publicUrl = (env.PUBLIC_URL || env.RENDER_EXTERNAL_URL || '').replace(/\/+$/, '');
+  const awake = startKeepAwake({ url: publicUrl && publicUrl + '/healthz', from: env.KEEP_AWAKE_FROM, until: env.KEEP_AWAKE_UNTIL });
+  server.listen(port, () => {
     console.log(
       `Pehle Poocho phone line on http://localhost:${port} (AI explanation ${explain ? 'on' : 'off'}, Twilio signatures ${env.TWILIO_AUTH_TOKEN ? 'checked' : 'NOT checked: set TWILIO_AUTH_TOKEN'})`,
-    ),
-  );
+    );
+    if (awake) {
+      const iso = (t) => (Number.isFinite(t) ? new Date(t).toISOString() : 'now');
+      console.log(`Keeping awake from ${iso(awake.window.from)} until ${iso(awake.window.until)}`);
+    }
+  });
 }

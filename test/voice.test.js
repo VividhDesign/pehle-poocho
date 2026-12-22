@@ -7,6 +7,7 @@ import { createSession } from '../voice/session.js';
 import { twiml, signature, validSignature } from '../voice/twilio.js';
 import { forSpeech } from '../voice/llm.js';
 import { createVoiceServer } from '../voice/server.js';
+import { keepAwakeWindow, startKeepAwake } from '../voice/keepawake.js';
 import { analyze } from '../engine/analyze.js';
 
 const SCAM_EN = 'Dear customer your SBI account will be blocked today. Update your K Y C at sbi dot kyc dash update dot com and share the O T P';
@@ -257,4 +258,47 @@ test('server: with an auth token, unsigned requests are refused', async () => {
   } finally {
     server.close();
   }
+});
+
+test('without a lang parameter, the caller\'s number picks the language', async () => {
+  for (const [msg, want] of [
+    [{ from: '+919812345678', to: '+14155550100', direction: 'inbound' }, 'hi'],
+    [{ from: '+14155550123', to: '+14155550100', direction: 'inbound' }, 'en'],
+    [{ from: '+14155550100', to: '+919812345678', direction: 'outbound-api' }, 'hi'],
+    [{ from: '+919812345678', to: '+14155550100', customParameters: { lang: 'en' } }, 'en'],
+  ]) {
+    const h = harness();
+    await h.turn({ type: 'setup', callSid: 'CA9', ...msg });
+    assert.equal(h.session.lang, want, JSON.stringify(msg));
+    h.session.close();
+  }
+});
+
+test('keep-awake pings only inside its window', async () => {
+  const day = 86400000;
+  const w = keepAwakeWindow('2027-02-04', '2027-02-16');
+  assert.equal(w.from, Date.parse('2027-02-04T00:00Z'));
+  assert.equal(w.until, Date.parse('2027-02-17T00:00Z'));
+  assert.equal(keepAwakeWindow('2027-02-04', ''), null);
+  assert.equal(keepAwakeWindow('', 'soon'), null);
+  assert.equal(keepAwakeWindow('', '2027-02-16T17:00Z').from, -Infinity);
+
+  let t = Date.parse('2027-02-03T23:00Z');
+  const pinged = [];
+  const k = startKeepAwake({ url: 'https://line.example/healthz', from: '2027-02-04', until: '2027-02-16', now: () => t, ping: async (u) => pinged.push(u) });
+  assert.equal(k.tick(), false);
+  t += day;
+  assert.equal(k.tick(), true);
+  t = Date.parse('2027-02-17T00:00Z');
+  assert.equal(k.tick(), false);
+  await new Promise((r) => setImmediate(r));
+  assert.deepEqual(pinged, ['https://line.example/healthz']);
+  k.stop();
+
+  const failing = startKeepAwake({ url: 'https://line.example/healthz', until: '2999-01-01', ping: async () => { throw new Error('down'); } });
+  assert.equal(failing.tick(), true);
+  await new Promise((r) => setImmediate(r));
+  failing.stop();
+  assert.equal(startKeepAwake({ url: '', until: '2999-01-01' }), null);
+  assert.equal(startKeepAwake({ url: 'https://line.example/healthz' }), null);
 });

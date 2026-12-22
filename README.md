@@ -91,6 +91,8 @@ node voice/try.js hi             # in another terminal: type what a caller would
 
 To put it on a real number: deploy it (it is a plain Node web service), set `PUBLIC_URL` to its https address and `TWILIO_AUTH_TOKEN` (requests without a valid Twilio signature are then refused), and set your Twilio number's "A call comes in" webhook to `https://<your host>/voice`. ConversationRelay needs a paid (upgraded) Twilio account and the AI/ML features addendum accepted under Voice > Settings. Optional: `TWILIO_ACCOUNT_SID`, `TWILIO_NUMBER` and `CALL_PASSCODE` turn on `/call`, a page that asks the line to ring you.
 
+On a host that sleeps when idle (such as Render's free plan, which can take longer to wake than Twilio's 15-second webhook limit), set `KEEP_AWAKE_FROM` and `KEEP_AWAKE_UNTIL` (UTC dates, for example `2027-02-04` and `2027-02-16`): between them the server requests its own `/healthz` every 10 minutes. As a second guard, set the number's "Primary handler fails" to a TwiML Bin that asks the caller to hold, pauses, and redirects to `/voice` again.
+
 ## Limits
 
 - It knows the tricks it has rules for. A new kind of scam, or a polite message with a malicious link and nothing else, can get *no known trick found*.

@@ -154,7 +154,10 @@ export function createSession({ send, explain = null, log = () => {}, silenceMs 
       if (ended || !msg || typeof msg !== 'object') return;
       switch (msg.type) {
         case 'setup': {
-          lang = msg.customParameters?.lang === 'hi' ? 'hi' : 'en';
+          const asked = msg.customParameters?.lang;
+          // without a lang parameter (a hand-written TwiML Bin), Indian numbers start in Hindi
+          const party = String((String(msg.direction || '').startsWith('outbound') ? msg.to : msg.from) || '');
+          lang = asked === 'hi' || asked === 'en' ? asked : party.startsWith('+91') ? 'hi' : 'en';
           log('setup', { lang });
           const other = lang === 'hi' ? 'en' : 'hi';
           speak(SAY.greeting[lang]);
